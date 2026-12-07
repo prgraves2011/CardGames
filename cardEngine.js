@@ -58,6 +58,9 @@ function parseCardData(name){
     return {rank,suit};
 }
 
+function pileOf(el) { return piles[el.id];} // element => {pile}
+
+
 
 // DECK UTILITIES
 
@@ -189,6 +192,7 @@ class Pile {
         this.#names = [...names];
     }
     // Accessible to the exteded class 'Pile'...
+    get names() {return [...this.#names];}
     get top() {return this.#names.at(-1);}
     get size() {return this.#names.length;}
     get isEmpty() {return this.#names.length === 0;}
@@ -203,5 +207,17 @@ class Pile {
 class Deck extends Pile { // Extended class for decks
     constructor(id = 'deck', names = createDeck()) { //Constructors are private
         super(id, 'deck', {names, faceDown: true}); // Calls the 'Class:Pile' constructor
+    }
+}
+class Column extends Pile {
+    faceDownCards = 0;
+    flip() {
+        if(!this.size && this.size === this.faceDownCards) {
+            this.faceDownCards--;
+            return true;
+        } return false;
+    }
+    isPositionFaceUp(index) {
+        return index >= this.faceDownCards; 
     }
 }

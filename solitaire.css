@@ -52,3 +52,7 @@
 .game-solitaire .discard .card {
     top: 0;
 }
+
+.game-solitaire .card[data-face-down] {
+    content: url('cards/rear.png')
+}

@@ -22,6 +22,7 @@ function loadGame(gameName) {
 
         // clear game container
         abortDrag();
+        stopCascade();
         cancelDrag();
         const container = document.getElementById('game-container');
         container.innerHTML = '';

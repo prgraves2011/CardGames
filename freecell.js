@@ -131,6 +131,7 @@ async function dealFreecell() {
     
     //stop any deal or drag in progress
     abortDrag();
+    stopCascade();
     cancelDeal();
     const myDeal = dealCounter;
 
