@@ -209,7 +209,7 @@ class Deck extends Pile { // Extended class for decks
 class Column extends Pile {
     faceDownCards = 0;
     flip() {
-        if(!this.size && this.size === this.faceDownCards) {
+        if(this.size > 0 && this.faceDownCards === this.size) {
             this.faceDownCards--;
             return true;
         } return false;

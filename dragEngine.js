@@ -9,10 +9,9 @@ let won = false;
 class MoveHistory {
     #moves = [];
     #undone = [];
-    push(source,dest,stack){
+    push(source,dest,stack,flipped=false){
         if(source === dest) return;
-        console.log('push called:', source?.id, '→', dest?.id);
-        this.#moves.push({source,dest,stack:[...stack]});
+        this.#moves.push({source,dest,stack:[...stack],flipped});
         this.#undone.length = 0;
     }
     undo(){
@@ -50,8 +49,12 @@ document.addEventListener('keydown', e => {
 );
 function undo() {
     const move = moveHistory.undo();
-    if (!move) {console.log('Nothing to undo.'); return;}
-        commitMove(move.dest,move.source,move.stack,false);
+    if (!move) {
+        console.log('Nothing to undo.');
+        return;
+    }
+    currentGameRules.afterUndo?.(move);
+    commitMove(move.dest,move.source,move.stack,false);
 }
 function redo() {
     const move = moveHistory.redo();
@@ -63,7 +66,8 @@ function commitMove(sourceCon,destCon,stack,record=true) {
     const landings = stack.map(card => animateMove(card,destCon));
     updateStackIndices(sourceCon);
     updateStackIndices(destCon);
-    if(record) moveHistory.push(sourceCon,destCon,stack);
+    const flipped = currentGameRules.afterMove?.(sourceCon,destCon,stack);
+    if(record) moveHistory.push(sourceCon,destCon,stack,flipped);
     return Promise.all(landings)
         .then(() => {
             if(destCon.classList.contains('foundation')) checkWin();
@@ -190,7 +194,8 @@ function cleanupDrag(){
         card.style.pointerEvents = '';
     });
     draggedStack = [];
-    sourceContainer = null;    
+    sourceContainer = null;
+    dragStarted = false;
 }
 
 // Pointer-leave
@@ -200,6 +205,7 @@ document.addEventListener('DOMContentLoaded', () => {
     board.addEventListener('pointerleave',cancelDrag);
 })
 function cancelDrag(){
+    if(!sourceContainer) return;
     if(!dragStarted) return;
     releaseStack(sourceContainer);
 }

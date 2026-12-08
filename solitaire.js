@@ -108,7 +108,7 @@ function renderPile(pile) { // {pile} => [elements]
 function pileOf(el) { return piles[el.id];} // element => {pile}
 
 const solitaireRules = {
-    canPickUp(stack) {
+    canPickup(stack) {
         // ID pile and position the clicked card
         const pile = pileOf(stack[0].parentElement);
         const position = pile.size - stack.length;
@@ -117,22 +117,48 @@ const solitaireRules = {
         if(pile.faceDown) return false;
 
         // discard or foundation => only top card
-        if(!pile instanceof Column) return stack.length === 1;
+        if(!(pile instanceof Column)) return stack.length === 1;
 
         // run can't start in facedown part
         if(!pile.isPositionFaceUp(position)) return false;
 
         // sequence must be valid
-        return isValidRun(stack.map(parseCardData));
+        return isValidRun(stack.map(parseCard));
     },
     canDropOnColumn(stack,column) {
         const targetPile = pileOf(column);
-        const stackLead = parseCardData(stack[0]);
+        const stackLead = parseCard(stack[0]);
 
         // only kings go on empty targets
         if(targetPile.isEmpty) return stackLead.rank === 'K';
 
         // check valid child
-        return isValidChild(parseCard(targetPile.top),stackLead);
+        return isValidChild(parseCardData(targetPile.top),stackLead);
+    },
+    canDropOnFoundation(stack,foundation) {
+        if(stack.length !== 1) return false;
+        const target = pileOf(foundation);
+        const top = target.isEmpty ? null : parseCardData(target.top);
+        return canGoOnFoundation(top, parseCard(stack[0]));
+    },
+    canDropOnFreecell() {
+        return false;
+    },
+    afterMove(source,target,stack) {
+        const sourcePile = pileOf(source);
+        const targetPile = pileOf(target);
+        sourcePile.moveTo(targetPile,stack.length);
+        if(sourcePile instanceof Column) {
+            const flipped = sourcePile.flip();
+            if(flipped) {renderPile(sourcePile);}
+            return flipped;
+        }
+        return false;
+    },
+    afterUndo(move){
+        if(!move.flipped) return;
+        const sourcePile = pileOf(move.source);
+        sourcePile.faceDownCards++;
+        renderPile(sourcePile);
     },
 };
