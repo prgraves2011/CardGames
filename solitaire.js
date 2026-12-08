@@ -78,7 +78,7 @@ function loadSolitaire(container) {
     piles['discard'] = new Pile('discard','discard')
 
     // deal solitare after DOM is built
-    currentGameRules = null;
+    currentGameRules = solitaireRules;
     dealSolitaire();
 
     // render all piles
@@ -105,26 +105,34 @@ function renderPile(pile) { // {pile} => [elements]
     updateStackIndices(pileEl);
 }
 
+function pileOf(el) { return piles[el.id];} // element => {pile}
+
 const solitaireRules = {
     canPickUp(stack) {
-        // ID pile
+        // ID pile and position the clicked card
         const pile = pileOf(stack[0].parentElement);
-
-        // ID card
         const position = pile.size - stack.length;
 
-        // deck => refuse
-        if(pile.type === 'deck') return false;
+        // stock clicked
+        if(pile.faceDown) return false;
 
-        // foundation => refuse
-        if(pile.type === 'foundation') return false;
+        // discard or foundation => only top card
+        if(!pile instanceof Column) return stack.length === 1;
 
-        // run in column begins face down => refuse
-        if(pile instanceof Column && !pile.isPositionFaceUp(position)) return false;
+        // run can't start in facedown part
+        if(!pile.isPositionFaceUp(position)) return false;
 
-        // discard => allow one card
-        if(pile.type === 'discard' && stack.length === 1) return true;
+        // sequence must be valid
+        return isValidRun(stack.map(parseCardData));
+    },
+    canDropOnColumn(stack,column) {
+        const targetPile = pileOf(column);
+        const stackLead = parseCardData(stack[0]);
 
-        
+        // only kings go on empty targets
+        if(targetPile.isEmpty) return stackLead.rank === 'K';
+
+        // check valid child
+        return isValidChild(parseCard(targetPile.top),stackLead);
     },
 };

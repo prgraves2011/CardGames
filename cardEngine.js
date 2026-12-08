@@ -58,9 +58,6 @@ function parseCardData(name){
     return {rank,suit};
 }
 
-function pileOf(el) { return piles[el.id];} // element => {pile}
-
-
 
 // DECK UTILITIES
 
