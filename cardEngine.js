@@ -196,6 +196,7 @@ class Pile {
     take(count = 1) {return this.#names.splice(-count,count);}
     add(names) {this.#names.push(...names);}
     moveTo(otherPile, count = 1) {otherPile.add(this.take(count));}
+    turnOver(otherPile,count = 1) {otherPile.add(this.take(count).reverse());}
     shuffle() {
         shuffleDeck(this.#names);
         return this;

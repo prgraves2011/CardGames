@@ -1,3 +1,8 @@
+:root {
+    --fan-x: calc(25px*var(--zoom));
+
+}
+
 .game-solitaire .top-row {
     display: flex;
     justify-content: center;
@@ -26,7 +31,10 @@
     width: var(--card-w);
     height: var(--card-h);
     border-radius: 6px;
-    border: 2px solid var(--deepColour);
+}
+
+.game-solitaire .deck {
+    background-color: var(--deepColour);
 }
 
 .game-solitaire .solitaire-tableau {
@@ -55,4 +63,8 @@
 
 .game-solitaire .card[data-face-down] {
     content: url('cards/rear.png')
+}
+
+.game-solitaire .discard .card {
+    left: calc(var(--fan-pos, 0) * var(--fan-x));
 }

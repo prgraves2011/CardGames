@@ -1,6 +1,7 @@
 "use strict";
 
 let piles;
+const drawCount = 3;
 
 // SOLITAIRE loader
 function loadSolitaire(container) {
@@ -83,6 +84,10 @@ function loadSolitaire(container) {
 
     // render all piles
     Object.values(piles).forEach(renderPile);
+
+    // deck draw listener
+    document.getElementById('deck').addEventListener('click',drawFromStock);
+
 }
 
 function dealSolitaire(){
@@ -101,6 +106,11 @@ function renderPile(pile) { // {pile} => [elements]
         const cardEl = createCardElement(card);
         if(faceDown) cardEl.dataset.faceDown = 'true';
         pileEl.appendChild(cardEl);
+        if(pile.kind === 'discard') {
+            const shown = Math.min(pile.size,3);
+            const fromTop = pile.size - 1 - n;
+            cardEl.style.setProperty('--fan-pos', Math.max(0, shown - 1 - fromTop));
+        }
     });
     updateStackIndices(pileEl);
 }
@@ -162,3 +172,12 @@ const solitaireRules = {
         renderPile(sourcePile);
     },
 };
+
+function drawFromStock() {
+    if(isDealing || won) return;
+    if(piles.deck.isEmpty) {
+        piles.discard.turnOver(piles.deck, piles.discard.size);
+    } else piles.deck.turnOver(piles.discard, drawCount);
+    renderPile(piles.deck);
+    renderPile(piles.discard);
+}
