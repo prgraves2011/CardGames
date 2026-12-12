@@ -19,10 +19,11 @@
     <div id="game-container">
         <div id="welcome"></div>
     </div>
-    <div class="bottom-menu">
+    <button id="settings-btn" class="menu-btn" aria-label="settings" aria-expanded="false" aria-controls="settings-panel">&#9776;</button>
+    <div id="settings-panel">
         <div class="menu-buttons">
-            <button class="menu-btn" id="btn-solitaire" onclick="loadGame('solitaire')">Solitair</button>
-            <button class="menu-btn" id="btn-freecell" onclick="loadGame('freecell')">Frecell</button>
+            <button class="menu-btn" id="btn-solitaire" onclick="loadGame('solitaire')">Solitaire</button>
+            <button class="menu-btn" id="btn-freecell" onclick="loadGame('freecell')">Freecell</button>
             <button class="menu-btn" id="reset-btn" onclick="resetCurrentGame()">Reset Game</button>
         </div>
         <div class="theme-toggle">
@@ -32,10 +33,10 @@
             <button class="theme-btn theme-black" data-theme="black" aria-label="black"></button>
         </div>
         <div class="zoom-control">
-            <button class="zoom-btn" onclick="zoomIn()" aria-label="zoom-in">&#43;</button>
-            <button class="zoom-btn" onclick="zoomOut()" aria-label="zoom-out">&#45;</button>
+            <button class="zoom-btn" onclick="zoomIn()" aria-label="zoom in">&#43;</button>
+            <button class="zoom-btn" onclick="zoomOut()" aria-label="zoom out">&#45;</button>
             <button class="zoom-btn" id="fit-btn" onclick="toggleAutoFit()" aria-label="Fit to Window">&#9974;</button>
-        </div>
+        </div>        
     </div>
 </body>
 </html>

@@ -98,6 +98,28 @@ body {
     background-color: var(--deepColour);
 }
 
+#settings-btn {
+    position: fixed;
+    bottom: 5px;
+    right: 5px;
+    z-index: 1001;
+}
+#settings-panel {
+    display: none;
+    position: fixed;
+    bottom: 5px;
+    right: 5px;
+    width: min(300px, 85vw);
+    background-color: var(--bgColour);
+    border-color: var(--deepColour);
+    padding: 3px;
+    flex-direction: column;
+    z-index: 1000;
+}
+#settings-panel.open {
+    display: flex;
+}
+
 .cascade {
     position: fixed;
     inset: 0;

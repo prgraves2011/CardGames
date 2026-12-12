@@ -53,6 +53,15 @@ function resetCurrentGame() {
     }
 }
 
+// settings menu
+document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('settings-btn').addEventListener('click',toggleSettings);
+});
+function toggleSettings() {
+    const isOpen = document.getElementById('settings-panel').classList.toggle('open');
+    document.getElementById('settings-btn').setAttribute('aria-expanded', isOpen);
+}
+
 // zoom control
 const BOARD_W = 968;
 const BOARD_H = 500;
