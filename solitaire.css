@@ -66,5 +66,5 @@
 }
 
 .game-solitaire .discard .card {
-    left: calc(var(--fan-pos, 0) * var(--fan-x));
+    left: calc(max(0, var(--stack-index) - var(--pile-size) + min(var(--pile-size), 3)) * var(--fan-x));
 }

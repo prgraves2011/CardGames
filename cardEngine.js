@@ -102,6 +102,7 @@ function getMovingStack(cardEl) {
 // VISUAL UTILITIES
 
 function updateStackIndices(container) {
+    container.style.setProperty('--pile-size',container.children.length);
     const cards = [...container.querySelectorAll('.card')];
     cards.forEach((card, index) => {
         card.style.setProperty('--stack-index', index);

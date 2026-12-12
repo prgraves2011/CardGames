@@ -48,7 +48,7 @@ function resetCurrentGame() {
         dealFreecell();
         console.log('Freecell reset');
     } else if (currentGame === 'solitaire') {
-        dealSolitaire();
+        newSolitaireGame();
         console.log('Solitaire reset');
     }
 }

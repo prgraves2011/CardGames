@@ -56,7 +56,20 @@ function loadSolitaire(container) {
         tableau.appendChild(column);
     }
 
-    // Distribute card piles
+    // deal solitare after DOM is built
+    currentGameRules = solitaireRules;
+    newSolitaireGame();
+
+    // render all piles
+    renderAll();
+
+    // deck draw listener
+    document.getElementById('deck').addEventListener('click',drawFromStock);
+
+}
+
+function buildPiles() {
+        // Distribute card piles
     piles = {};
 
     //deck
@@ -77,17 +90,6 @@ function loadSolitaire(container) {
 
     // discard
     piles['discard'] = new Pile('discard','discard')
-
-    // deal solitare after DOM is built
-    currentGameRules = solitaireRules;
-    dealSolitaire();
-
-    // render all piles
-    Object.values(piles).forEach(renderPile);
-
-    // deck draw listener
-    document.getElementById('deck').addEventListener('click',drawFromStock);
-
 }
 
 function dealSolitaire(){
@@ -96,6 +98,18 @@ function dealSolitaire(){
         piles.deck.moveTo(col,n+1);
         col.faceDownCards = n;
     });
+}
+
+function newSolitaireGame() {
+    // stop whatever the last game was doing
+    won = false;
+    abortDrag();
+    stopCascade();
+    moveHistory.clear();
+
+    buildPiles();      // fresh table: new shuffled deck, empty piles
+    dealSolitaire();
+    renderAll();
 }
 
 function renderPile(pile) { // {pile} => [elements]
@@ -109,10 +123,13 @@ function renderPile(pile) { // {pile} => [elements]
         if(pile.kind === 'discard') {
             const shown = Math.min(pile.size,3);
             const fromTop = pile.size - 1 - n;
-            cardEl.style.setProperty('--fan-pos', Math.max(0, shown - 1 - fromTop));
         }
     });
     updateStackIndices(pileEl);
+}
+
+function renderAll() {
+    Object.values(piles).forEach(renderPile);
 }
 
 function pileOf(el) { return piles[el.id];} // element => {pile}
@@ -171,6 +188,11 @@ const solitaireRules = {
         sourcePile.faceDownCards++;
         renderPile(sourcePile);
     },
+    isWon() {
+        return Object.values(piles)
+            .filter(pile => pile.kind === 'foundation')
+            .every(pile => pile.size === 13);
+    },
 };
 
 function drawFromStock() {
@@ -180,4 +202,26 @@ function drawFromStock() {
     } else piles.deck.turnOver(piles.discard, drawCount);
     renderPile(piles.deck);
     renderPile(piles.discard);
+    moveHistory.clear();
+}
+
+function debugWinSolitaire() {
+    const all = createDeck();   // 52 names in order
+
+    // empty every pile
+    Object.values(piles).forEach(p => {
+        p.take(p.size);
+        if (p instanceof Column) p.faceDownCards = 0;
+    });
+
+    // each suit: Ace to Queen on a foundation, its King face up on a column
+    const suits = [...new Set(all.map(name => name.slice(-1)))];
+    suits.forEach((suit, i) => {
+        const cards = all.filter(name => name.endsWith(suit));
+        piles[`foundation-${i}`].add(cards.slice(0, -1));
+        piles[`col-${i}`].add(cards.slice(-1));
+    });
+
+    moveHistory.clear();
+    renderAll();
 }
