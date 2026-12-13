@@ -19,13 +19,7 @@
     <div id="game-container">
         <div id="welcome"></div>
     </div>
-    <button id="settings-btn" class="menu-btn" aria-label="settings" aria-expanded="false" aria-controls="settings-panel">&#9776;</button>
     <div id="settings-panel">
-        <div class="menu-buttons">
-            <button class="menu-btn" id="btn-solitaire" onclick="loadGame('solitaire')">Solitaire</button>
-            <button class="menu-btn" id="btn-freecell" onclick="loadGame('freecell')">Freecell</button>
-            <button class="menu-btn" id="reset-btn" onclick="resetCurrentGame()">Reset Game</button>
-        </div>
         <div class="theme-toggle">
             <button class="theme-btn theme-blue active" data-theme="blue" aria-label="blue"></button>
             <button class="theme-btn theme-green" data-theme="green" aria-label="green"></button>
@@ -37,6 +31,17 @@
             <button class="zoom-btn" onclick="zoomOut()" aria-label="zoom out">&#45;</button>
             <button class="zoom-btn" id="fit-btn" onclick="toggleAutoFit()" aria-label="Fit to Window">&#9974;</button>
         </div>        
+    </div>
+    <div id="games-panel">
+        <div class="menu-buttons">
+            <button class="menu-btn" id="btn-solitaire" onclick="loadGame('solitaire')">Solitaire</button>
+            <button class="menu-btn" id="btn-freecell" onclick="loadGame('freecell')">Freecell</button>
+            <button class="menu-btn" id="reset-btn" onclick="resetCurrentGame()">Reset Game</button>
+        </div>        
+    </div>
+    <div id="site-controls">
+        <button id="settings-btn" class="menu-btn" aria-label="settings" aria-expanded="false" aria-controls="settings-panel">&#9728;</button>
+        <button id="games-btn" class="menu-btn" aria-label="game selection" aria-expanded="false" aria-controls="games-menu">&#9827;</button>
     </div>
 </body>
 </html>

@@ -18,6 +18,7 @@
     --zoom:1;
     --cardZindex:1000;
     --menuZindex:2000;
+    --settings-btn-zindex:3000;
     transition: --zoom 0.2s ease, --deepColour 0.6s ease, --bgColour 0.6s ease;
     --card-w: calc(100px*var(--zoom));
     --card-h: calc(140px*var(--zoom));
@@ -84,7 +85,7 @@ body {
     cursor: grab;
 }
 
-.bottom-menu {
+#bottom-menu {
     position: fixed;
     z-index: var(--menuZindex);
     bottom: 0;
@@ -98,24 +99,37 @@ body {
     background-color: var(--deepColour);
 }
 
-#settings-btn {
+#site-controls {
     position: fixed;
-    bottom: 5px;
     right: 5px;
-    z-index: 1001;
+    bottom: 5px;
+    padding: 3px;
 }
+#games-btn,
+#settings-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    z-index: var(--settings-btn-zindex);
+    font-size:xx-large;
+    font-weight: bold;
+}
+#games-panel,
 #settings-panel {
     display: none;
     position: fixed;
     bottom: 5px;
-    right: 5px;
-    width: min(300px, 85vw);
+    right: 85px;
     background-color: var(--bgColour);
-    border-color: var(--deepColour);
-    padding: 3px;
-    flex-direction: column;
+    padding: 6px;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
     z-index: 1000;
 }
+#games-panel.open,
 #settings-panel.open {
     display: flex;
 }
@@ -210,7 +224,7 @@ body {
 
 .menu-btn.active,
 .theme-btn.active {
-    outline: 1px solid var(--bgBase);
+    outline: 1px solid var(--deepColour);
     outline-offset: 2px;
 }
 

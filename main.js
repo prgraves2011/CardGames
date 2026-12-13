@@ -53,13 +53,18 @@ function resetCurrentGame() {
     }
 }
 
-// settings menu
+// settings and games menu
 document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('settings-btn').addEventListener('click',toggleSettings);
+    document.getElementById('games-btn').addEventListener('click',gamesMenu);
 });
 function toggleSettings() {
     const isOpen = document.getElementById('settings-panel').classList.toggle('open');
     document.getElementById('settings-btn').setAttribute('aria-expanded', isOpen);
+}
+function gamesMenu() {
+    const isOpen = document.getElementById('games-panel').classList.toggle('open');
+    document.getElementById('games-btn').setAttribute('aria-expanded', isOpen);
 }
 
 // zoom control
