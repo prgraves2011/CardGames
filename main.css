@@ -69,6 +69,9 @@ body {
     align-items: center;
     user-select: none;
 }
+#game-container.invisible {
+    visibility: hidden;
+}
 
 .card {
     position: absolute;
@@ -101,33 +104,39 @@ body {
 
 #site-controls {
     position: fixed;
-    right: 5px;
-    bottom: 5px;
-    padding: 3px;
+    right: 10px;
+    bottom: 10px;
+    display: flex;
+    z-index: var(--settings-btn-zindex);
+    flex-direction: column;
+    gap: 10px;
 }
 #games-btn,
 #settings-btn {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 8px;
-    z-index: var(--settings-btn-zindex);
-    font-size:xx-large;
-    font-weight: bold;
+    font-size: 40px;
+    width: 56px;
+    height: 56px;
+    padding: 0;
+    border: solid 1px var(--deepColour);
 }
 #games-panel,
 #settings-panel {
     display: none;
     position: fixed;
-    bottom: 5px;
-    right: 85px;
+    z-index: var(--settings-btn-zindex);
     background-color: var(--bgColour);
-    padding: 6px;
+}
+#games-panel {
+    inset: 0;
+    margin: auto;
+    width: fit-content;
+    height: fit-content;
+}
+#settings-panel {
+    bottom: 17px;
+    right: 85px;
     flex-direction: row;
-    justify-content: center;
-    align-items: center;
     gap: 24px;
-    z-index: 1000;
 }
 #games-panel.open,
 #settings-panel.open {
@@ -148,8 +157,6 @@ body {
 .theme-toggle,
 .zoom-control {
     display: flex;
-    justify-content: center;
-    align-items: center;
     gap: 8px;
 }
 
@@ -251,7 +258,6 @@ body {
     background-color: var(--bgColour);
     overflow: hidden;
 }
-
 #welcome::before {
     content: "";
     position: absolute; inset: 0;

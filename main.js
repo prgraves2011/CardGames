@@ -3,9 +3,10 @@
 let currentGame = null;
 
 function loadGame(gameName) {
-
+    closeGamesMenu();
     //check chosen game is active ==> if so, do nothing, else, load new game
     if (currentGame === gameName) {
+
         console.log('Selected game is currently loaded.');
         return;
         
@@ -44,6 +45,7 @@ function loadGame(gameName) {
 
 // reset current game
 function resetCurrentGame() {
+    closeGamesMenu();
     if (currentGame === 'freecell') {
         dealFreecell();
         console.log('Freecell reset');
@@ -65,6 +67,12 @@ function toggleSettings() {
 function gamesMenu() {
     const isOpen = document.getElementById('games-panel').classList.toggle('open');
     document.getElementById('games-btn').setAttribute('aria-expanded', isOpen);
+    document.getElementById('game-container').classList.toggle('invisible', isOpen);
+}
+function closeGamesMenu() {
+    document.getElementById('games-panel').classList.remove('open');
+    document.getElementById('games-btn').setAttribute('aria-expanded', false);
+    document.getElementById('game-container').classList.remove('invisible');
 }
 
 // zoom control
