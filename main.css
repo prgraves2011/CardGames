@@ -24,7 +24,6 @@
     --card-h: calc(140px*var(--zoom));
     --fan: calc(25px*var(--zoom));
     --gap: calc(16px*var(--zoom));
-    --menu-h: 60px;
 
     /* each theme sets the BASE colours - these change instantly */
     --deepBase: rgb(25, 42, 86);
@@ -37,18 +36,22 @@
 :root[data-theme="blue"] {
     --deepColour: rgb(25, 42, 86);
     --bgColour: lightblue;
+    --cardBack: url('cards/rearBlue.png')
 }
 :root[data-theme="green"] {
     --deepColour: rgb(26, 54, 45);
     --bgColour: aquamarine;
+    --cardBack: url('cards/rearGreen.png')
 }
 :root[data-theme="brown"] {
     --deepColour: rgb(71, 33, 8);
     --bgColour: rgb(255, 231, 201);
+    --cardBack: url('cards/rearRed.png')
 }
 :root[data-theme="black"] {
     --deepColour: rgb(44, 44, 44);
     --bgColour: rgb(206, 206, 206);
+    --cardBack: url('cards/rearBlack.png')
 }
 
 body {
@@ -63,7 +66,7 @@ body {
     box-sizing: border-box;
     padding: 16px;
     width: 100%;
-    height: calc(100dvh - var(--menu-h));
+    height: 100dvh;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -88,20 +91,6 @@ body {
     cursor: grab;
 }
 
-#bottom-menu {
-    position: fixed;
-    z-index: var(--menuZindex);
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: var(--menu-h);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 50px;
-    background-color: var(--deepColour);
-}
-
 #site-controls {
     position: fixed;
     right: 10px;
@@ -111,8 +100,19 @@ body {
     flex-direction: column;
     gap: 10px;
 }
+#game-controls {
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+}
+body.game-loaded #game-controls {
+    display: flex;
+}
 #games-btn,
-#settings-btn {
+#settings-btn,
+#reset-btn,
+#undo-btn,
+#redo-btn {
     font-size: 40px;
     width: 56px;
     height: 56px;
@@ -253,10 +253,12 @@ body {
 
 #welcome {
     position: relative;
-    width: 700px;
-    height: 700px;
+    width: min(700px,100%);
+    height: auto;
+    aspect-ratio: 1;
     background-color: var(--bgColour);
     overflow: hidden;
+    margin: auto;
 }
 #welcome::before {
     content: "";

@@ -2,7 +2,24 @@
 
 let currentGame = null;
 
+const CARD_BACKS = [
+    'cards/rearBlack.png',
+    'cards/rearBlue.png',
+    'cards/rearRed.png',
+    'cards/rearGreen.png'
+];
+const preLoadedBacks = [];
+window.addEventListener('load', () => {
+    CARD_BACKS.forEach(src => {
+        const img = new Image();
+        img.src = src;
+        img.decode().catch(() => {});
+        preLoadedBacks.push(img);
+    });
+});
+
 function loadGame(gameName) {
+    document.body.classList.add('game-loaded');
     closeGamesMenu();
     //check chosen game is active ==> if so, do nothing, else, load new game
     if (currentGame === gameName) {
@@ -74,6 +91,19 @@ function closeGamesMenu() {
     document.getElementById('games-btn').setAttribute('aria-expanded', false);
     document.getElementById('game-container').classList.remove('invisible');
 }
+function closeSettingsMenu() {
+    document.getElementById('settings-panel').classList.remove('open');
+    document.getElementById('settings-btn').setAttribute('aria-expanded', false);
+}
+document.addEventListener('click', (e) => {
+    const panel = document.getElementById('settings-panel');
+    if(!panel.classList.contains('open')) return;
+
+    const button = document.getElementById('settings-btn');
+    if(panel.contains(e.target) || button.contains(e.target)) return;
+
+    closeSettingsMenu();
+});
 
 // zoom control
 const BOARD_W = 968;
@@ -97,8 +127,7 @@ function applyZoom() {
     document.documentElement.style.setProperty('--zoom', zoomLevel);
 }
 function fitToWindow() {
-    const menu  = document.querySelector('.bottom-menu');
-    zoomLevel = Math.min(window.innerWidth / BOARD_W, (window.innerHeight - menu.offsetHeight) / BOARD_H);
+    zoomLevel = Math.min(window.innerWidth / BOARD_W, (window.innerHeight) / BOARD_H);
     applyZoom();
 }
 function setAutoFit(on) {
