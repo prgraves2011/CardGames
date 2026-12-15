@@ -60,9 +60,6 @@ function loadSolitaire(container) {
     currentGameRules = solitaireRules;
     newSolitaireGame();
 
-    // render all piles
-    renderAll();
-
     // deck draw listener
     document.getElementById('deck').addEventListener('click',drawFromStock);
 
@@ -94,22 +91,31 @@ function buildPiles() {
 
 function dealSolitaire(){
     const columns = Object.values(piles).filter(pile => pile.kind === 'column');
+    const steps = [];
+    for(let r = 0; r < 7; r++) {
+        for(let c = r; c < 7; c++) {
+            piles.deck.moveTo(columns[c]);
+            steps.push({to: columns[c].id, faceUp: c === r});
+        }
+    }
     columns.forEach((col,n) => {
-        piles.deck.moveTo(col,n+1);
         col.faceDownCards = n;
     });
+    return steps;
 }
 
-function newSolitaireGame() {
+async function newSolitaireGame() {
     // stop whatever the last game was doing
     won = false;
     abortDrag();
     stopCascade();
+    cancelDeal();
     moveHistory.clear();
-
-    buildPiles();      // fresh table: new shuffled deck, empty piles
-    dealSolitaire();
-    renderAll();
+    buildPiles();      // fresh piles: 52 cards
+    renderAll();       // draw full deck and empty columns
+    const steps = dealSolitaire(); // deal data only
+    const finished = await animateDeal(steps, document.getElementById('deck'));
+    if(finished) renderAll();
 }
 
 function renderPile(pile) { // {pile} => [elements]

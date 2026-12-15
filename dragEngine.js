@@ -253,7 +253,7 @@ function findValidFoundation(card){
 }
 
 // Decks and dealing
-const dealGap = 60;
+const DEAL_GAP = 60;
 
 // number => Promise
 function delay(ms){
@@ -280,5 +280,31 @@ async function dealCards(deck,deckCon,dest,count = 1) {
         updateDeckPicture(deck,deckCon);
         commitMove(deckCon,dest,[cardEl],false).then(() => turnUp(cardEl,name));
         await delay(dealGap);
+    }
+}
+
+async function animateDeal(steps,deckEl) {
+    console.log('deck cards at start:', deckEl.children.length);
+    cancelDeal();
+    const myDeal = dealCounter;
+    isDealing = true;
+    const flights = [];
+        try {
+        for (const step of steps) {
+            const card = deckEl.lastElementChild;
+            const target = document.getElementById(step.to);
+
+            const flight = animateMove(card, target);   // no await: the next card can leave before this one lands
+            if (step.faceUp) flight.then(() => { delete card.dataset.faceDown; });
+            flights.push(flight);
+
+            await delay(DEAL_GAP);
+            if (myDeal !== dealCounter) return false;   // a newer deal has started
+        }
+
+        await Promise.all(flights);                      // wait for the last card to land
+        return myDeal === dealCounter;
+    } finally {
+        if (myDeal === dealCounter) isDealing = false;
     }
 }
