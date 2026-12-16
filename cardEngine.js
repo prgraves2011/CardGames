@@ -108,10 +108,10 @@ function updateStackIndices(container) {
         card.style.setProperty('--stack-index', index);
     });
 }
-function updateDeckPicture(deck,container) {
-    container.toggleAttribute('data-has-cards', !deck.isEmpty);
-    container.style.setProperty('--deck-size', deck.size);
-}
+// function updateDeckPicture(deck,container) {
+//     container.toggleAttribute('data-has-cards', !deck.isEmpty);
+//     container.style.setProperty('--deck-size', deck.size);
+// }
 
 function animateMove(card,target){
     const first = card.getBoundingClientRect();
@@ -242,3 +242,7 @@ function renderAll() {
     Object.values(piles).forEach(renderPile);
 }
 function pileOf(el) { return piles[el.id];} // element => {pile}
+
+function pilesOfKind(kind) {
+    return Object.values(piles).filter(p => p.kind === kind);
+}

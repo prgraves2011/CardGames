@@ -269,19 +269,19 @@ function cancelDeal(){
 }
 
 // Deck, element, element, number => Promise
-async function dealCards(deck,deckCon,dest,count = 1) {
-    const myDeal = dealCounter;
-    for (let i = 0; i < count; i++){
-        if(deck.isEmpty) break;
-        if(myDeal !== dealCounter) return;
-        const [name] = deck.take();
-        const cardEl = createCardElement(name, deck.faceDown);
-        deckCon.appendChild(cardEl);
-        updateDeckPicture(deck,deckCon);
-        commitMove(deckCon,dest,[cardEl],false).then(() => turnUp(cardEl,name));
-        await delay(dealGap);
-    }
-}
+// async function dealCards(deck,deckCon,dest,count = 1) {
+//     const myDeal = dealCounter;
+//     for (let i = 0; i < count; i++){
+//         if(deck.isEmpty) break;
+//         if(myDeal !== dealCounter) return;
+//         const [name] = deck.take();
+//         const cardEl = createCardElement(name, deck.faceDown);
+//         deckCon.appendChild(cardEl);
+//         updateDeckPicture(deck,deckCon);
+//         commitMove(deckCon,dest,[cardEl],false).then(() => turnUp(cardEl,name));
+//         await delay(dealGap);
+//     }
+// }
 
 async function animateDeal(steps,deckEl) {
     console.log('deck cards at start:', deckEl.children.length);

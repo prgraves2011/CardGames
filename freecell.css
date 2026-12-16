@@ -30,15 +30,14 @@
     bottom: 10px;
 }
 
-.game-freecell .deckSpace[data-has-cards] {
-    background: var(--cardBack) center / cover;
+.game-freecell .deckSpace:not(:empty) {
     box-shadow:
         1px 1px 0 rgba(0,0,0,0.35),
         2px 2px 0 rgba(0,0,0,0.25),
         3px 3px 0 rgba(0,0,0,0.15);
 }
 
-.game-freecell .deckSpace:not([data-has-cards]) {
+.game-freecell .deckSpace:empty {
     visibility: hidden;
 }
 
