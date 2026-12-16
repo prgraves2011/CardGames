@@ -125,6 +125,34 @@ function loadFreecell(container) {
     currentGameRules = freecellRules;
     dealFreecell();
 }
+
+function buildFreecellPiles() {
+    // Distribute card piles
+    piles = {};
+
+    // columns
+    for (let i = 0; i < 8; i++) {
+        const id = `col-${i}`;
+        piles[id] = new Column(id, 'column')
+    }
+
+    // foundations
+    for (let i = 0; i < 4; i++) {
+        const id = `foundation-${i}`;
+        piles[id] = new Pile(id, 'foundation')
+    }
+
+    // freecells
+    for (let i = 0; i < 4; i++) {
+        const id = `freecell-${i}`;
+        piles[id] = new Pile(id, 'freecell')
+    }
+
+    //deck
+    const deck = new Deck().shuffle();
+    piles['deck'] = deck;
+}
+
 async function dealFreecell() {
     // Reset win flag
     won = false;
@@ -161,6 +189,15 @@ async function dealFreecell() {
     }
 }
 
+function dealCards() {
+    const columns = Object.values(piles).filter(pile => pile.kind === 'column');
+    const steps = [];
+    for(let c = 0; c < 52; c++) {
+        piles.deck.moveTo(columns[c % 8]);
+        steps.push({to: columns[c %8].id, faceUp: true});
+    }
+    return steps;
+}
 
 // DEBUG ONLY: sends every card to the foundations, Ace to King, one at a time,
 // so win detection can be tested without playing a whole game. Run: debugWin()

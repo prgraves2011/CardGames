@@ -181,6 +181,8 @@ function turnUp(cardEl,name) {
 
 // PILES AND DECKS
 
+let piles;
+
 class Pile {
     #names; // Private to the class, 'Pile'
     constructor(id, kind, {names = [], faceDown = false} = {}) { //Constructors are private
@@ -220,3 +222,23 @@ class Column extends Pile {
         return index >= this.faceDownCards; 
     }
 }
+
+function renderPile(pile) { // {pile} => [elements]
+    const pileEl = document.getElementById(pile.id);
+    pileEl.replaceChildren();
+    pile.names.forEach((card,n) => {
+        const faceDown = (pile instanceof Column && !pile.isPositionFaceUp(n)) || pile.faceDown;
+        const cardEl = createCardElement(card);
+        if(faceDown) cardEl.dataset.faceDown = 'true';
+        pileEl.appendChild(cardEl);
+        if(pile.kind === 'discard') {
+            const shown = Math.min(pile.size,3);
+            const fromTop = pile.size - 1 - n;
+        }
+    });
+    updateStackIndices(pileEl);
+}
+function renderAll() {
+    Object.values(piles).forEach(renderPile);
+}
+function pileOf(el) { return piles[el.id];} // element => {pile}

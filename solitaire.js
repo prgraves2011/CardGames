@@ -1,6 +1,5 @@
 "use strict";
 
-let piles;
 const drawCount = 3;
 
 // SOLITAIRE loader
@@ -66,7 +65,7 @@ function loadSolitaire(container) {
 }
 
 function buildPiles() {
-        // Distribute card piles
+    // Distribute card piles
     piles = {};
 
     //deck
@@ -89,7 +88,7 @@ function buildPiles() {
     piles['discard'] = new Pile('discard','discard')
 }
 
-function dealSolitaire(){
+function dealSolitaire(){ // => [array]
     const columns = Object.values(piles).filter(pile => pile.kind === 'column');
     const steps = [];
     for(let r = 0; r < 7; r++) {
@@ -117,28 +116,6 @@ async function newSolitaireGame() {
     const finished = await animateDeal(steps, document.getElementById('deck'));
     if(finished) renderAll();
 }
-
-function renderPile(pile) { // {pile} => [elements]
-    const pileEl = document.getElementById(pile.id);
-    pileEl.replaceChildren();
-    pile.names.forEach((card,n) => {
-        const faceDown = (pile instanceof Column && !pile.isPositionFaceUp(n)) || pile.faceDown;
-        const cardEl = createCardElement(card);
-        if(faceDown) cardEl.dataset.faceDown = 'true';
-        pileEl.appendChild(cardEl);
-        if(pile.kind === 'discard') {
-            const shown = Math.min(pile.size,3);
-            const fromTop = pile.size - 1 - n;
-        }
-    });
-    updateStackIndices(pileEl);
-}
-
-function renderAll() {
-    Object.values(piles).forEach(renderPile);
-}
-
-function pileOf(el) { return piles[el.id];} // element => {pile}
 
 const solitaireRules = {
     canPickup(stack) {
