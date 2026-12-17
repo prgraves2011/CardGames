@@ -108,6 +108,20 @@ function loadFreecell(container) {
     dealFreecell();
 }
 
+async function dealFreecell() {
+    won = false;
+    abortDrag();
+    stopCascade();
+    cancelDeal();
+    skipDeal = false;
+    moveHistory.clear();
+    buildFreecellPiles();
+    renderAll();
+    const steps = dealFreecellCards();
+    const finished = await animateDeal(steps, document.getElementById('deck'));
+    if(finished) renderAll();
+}
+
 function buildFreecellPiles() {
     // Distribute card piles
     piles = {};
@@ -143,17 +157,4 @@ function dealFreecellCards() {
         steps.push({to: column.id, faceUp: true});
     }
     return steps;
-}
-
-async function dealFreecell() {
-    won = false;
-    abortDrag();
-    stopCascade();
-    cancelDeal();
-    moveHistory.clear();
-    buildFreecellPiles();
-    renderAll();
-    const steps = dealFreecellCards();
-    const finished = await animateDeal(steps, document.getElementById('deck'));
-    if(finished) renderAll();
 }

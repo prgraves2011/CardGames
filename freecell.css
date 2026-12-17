@@ -1,14 +1,14 @@
 .game-freecell .top-row {
     display: flex;
     justify-content: center;
-    gap: calc(96px * var(--zoom));
+    gap: calc(6 * var(--gap) * var(--zoom));
     margin-bottom: calc(24px * var(--zoom));
 }
 
 .game-freecell .freecells,
 .game-freecell .foundations {
     display: flex;
-    gap: calc(12px * var(--zoom));
+    gap: calc(var(--gap) * var(--zoom));
 }
 
 .game-freecell .freecell,

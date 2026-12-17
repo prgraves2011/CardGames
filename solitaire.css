@@ -1,19 +1,18 @@
 :root {
     --fan-x: calc(25px*var(--zoom));
-
 }
 
 .game-solitaire .top-row {
     display: flex;
     justify-content: center;
-    gap: calc(96px * var(--zoom));
+    gap: calc((2 * var(--gap) + var(--card-w)) * var(--zoom));
     margin-bottom: calc(24px * var(--zoom));
 }
 
 .game-solitaire .deck-set,
 .game-solitaire .foundations {
     display: flex;
-    gap: calc(12px * var(--zoom));
+    gap: calc(var(--gap) * var(--zoom));
 }
 
 .game-solitaire .foundation {

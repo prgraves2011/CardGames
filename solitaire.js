@@ -115,6 +115,7 @@ async function newSolitaireGame() {
     const steps = dealSolitaire(); // deal data only
     const finished = await animateDeal(steps, document.getElementById('deck'));
     if(finished) renderAll();
+    drawFromStock();
 }
 
 const solitaireRules = {

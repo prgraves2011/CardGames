@@ -108,12 +108,18 @@ function updateStackIndices(container) {
         card.style.setProperty('--stack-index', index);
     });
 }
-// function updateDeckPicture(deck,container) {
-//     container.toggleAttribute('data-has-cards', !deck.isEmpty);
-//     container.style.setProperty('--deck-size', deck.size);
-// }
 
-function animateMove(card,target){
+function animateMove(card,target,{instant = isReducedMotion()} = {}) {
+    if(instant){
+        target.appendChild(card);
+        updateStackIndices(target);
+        card.style.left = '';
+        card.style.top = '';
+        card.style.transform = '';
+        card.style.transition = '';
+        card.style.zIndex = '';
+        return Promise.resolve();
+    }
     const first = card.getBoundingClientRect();
     target.appendChild(card);
     updateStackIndices(target);
@@ -178,6 +184,11 @@ function turnUp(cardEl,name) {
     delete cardEl.dataset.faceDown;
 }
 
+function isReducedMotion() {
+    return typeof window.matchMedia === 'function'
+        && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
 
 // PILES AND DECKS
 
@@ -231,10 +242,6 @@ function renderPile(pile) { // {pile} => [elements]
         const cardEl = createCardElement(card);
         if(faceDown) cardEl.dataset.faceDown = 'true';
         pileEl.appendChild(cardEl);
-        if(pile.kind === 'discard') {
-            const shown = Math.min(pile.size,3);
-            const fromTop = pile.size - 1 - n;
-        }
     });
     updateStackIndices(pileEl);
 }

@@ -2,6 +2,7 @@
 
 let currentGameRules = null;
 let isDealing = false;
+let skipDeal = false;
 let dealCounter = 0;
 let won = false;
 
@@ -203,6 +204,9 @@ document.addEventListener('pointercancel',cancelDrag);
 document.addEventListener('DOMContentLoaded', () => {
     const board = document.getElementById('game-container');
     board.addEventListener('pointerleave',cancelDrag);
+    board.addEventListener('pointerdown', () => {
+        if(isDealing) skipDeal = true;
+    });
 })
 function cancelDrag(){
     if(!sourceContainer) return;
@@ -268,37 +272,22 @@ function cancelDeal(){
     isDealing = false;
 }
 
-// Deck, element, element, number => Promise
-// async function dealCards(deck,deckCon,dest,count = 1) {
-//     const myDeal = dealCounter;
-//     for (let i = 0; i < count; i++){
-//         if(deck.isEmpty) break;
-//         if(myDeal !== dealCounter) return;
-//         const [name] = deck.take();
-//         const cardEl = createCardElement(name, deck.faceDown);
-//         deckCon.appendChild(cardEl);
-//         updateDeckPicture(deck,deckCon);
-//         commitMove(deckCon,dest,[cardEl],false).then(() => turnUp(cardEl,name));
-//         await delay(dealGap);
-//     }
-// }
-
 async function animateDeal(steps,deckEl) {
-    console.log('deck cards at start:', deckEl.children.length);
     cancelDeal();
     const myDeal = dealCounter;
     isDealing = true;
     const flights = [];
-        try {
+    try {
         for (const step of steps) {
             const card = deckEl.lastElementChild;
             const target = document.getElementById(step.to);
+            const instant = isReducedMotion() || skipDeal;
 
-            const flight = animateMove(card, target);   // no await: the next card can leave before this one lands
+            const flight = animateMove(card, target, {instant});   // no await: the next card can leave before this one lands
             if (step.faceUp) flight.then(() => { delete card.dataset.faceDown; });
             flights.push(flight);
 
-            await delay(DEAL_GAP);
+            if(!instant) await delay(DEAL_GAP);
             if (myDeal !== dealCounter) return false;   // a newer deal has started
         }
 

@@ -128,10 +128,14 @@ body.game-loaded #game-controls {
     height: fit-content;
 }
 #settings-panel {
-    bottom: 17px;
+    bottom: 10px;
     right: 85px;
     flex-direction: row;
     gap: 24px;
+    padding: 5px;;
+    border: solid 1px var(--deepColour);
+    border-radius: 8px;
+    align-items: center;
 }
 #games-panel.open,
 #settings-panel.open {
@@ -191,14 +195,9 @@ body.game-loaded #game-controls {
 }
 
 /* auto-fit ON: highlight the fit button, dim the zoom buttons */
-.zoom-control.auto #fit-btn {
-    outline: 1px solid var(--bgBase);
-    outline-offset: 2px;
-}
 .zoom-control.auto .zoom-btn:not(#fit-btn) {
     opacity: 0.5;
 }
-
 /* auto-fit OFF: dim the fit button */
 .zoom-control:not(.auto) #fit-btn {
     opacity: 0.5;
