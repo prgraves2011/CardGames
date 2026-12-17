@@ -23,6 +23,7 @@
     --card-w: calc(100px*var(--zoom));
     --card-h: calc(140px*var(--zoom));
     --fan: calc(25px*var(--zoom));
+    --fan-x: calc(25px*var(--zoom));
     --gap: calc(16px*var(--zoom));
 
     /* each theme sets the BASE colours - these change instantly */

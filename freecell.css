@@ -1,68 +1,70 @@
-.game-freecell .top-row {
-    display: flex;
-    justify-content: center;
-    gap: calc(6 * var(--gap) * var(--zoom));
-    margin-bottom: calc(24px * var(--zoom));
-}
+.game-freecell {
+    .top-row {
+        display: flex;
+        justify-content: center;
+        gap: calc(6 * var(--gap) * var(--zoom));
+        margin-bottom: calc(24px * var(--zoom));
+    }
 
-.game-freecell .freecells,
-.game-freecell .foundations {
-    display: flex;
-    gap: calc(var(--gap) * var(--zoom));
-}
+    .freecells,
+    .foundations {
+        display: flex;
+        gap: calc(var(--gap) * var(--zoom));
+    }
 
-.game-freecell .freecell,
-.game-freecell .foundation,
-.game-freecell .deckSpace {
-    width: var(--card-w);
-    height: var(--card-h);
-    border-radius: 6px;
-    background-color: var(--deepColour);
-}
+    .freecell,
+    .foundation,
+    .deckSpace {
+        width: var(--card-w);
+        height: var(--card-h);
+        border-radius: 6px;
+        background-color: var(--deepColour);
+    }
 
-.game-freecell .freecell,
-.game-freecell .foundation {
-    position: relative;
-}
+    .freecell,
+    .foundation {
+        position: relative;
+    }
 
-.game-freecell .deckSpace {
-    position: absolute;
-    bottom: 10px;
-}
+    .deckSpace {
+        position: absolute;
+        bottom: 10px;
+    }
 
-.game-freecell .deckSpace:not(:empty) {
-    box-shadow:
-        1px 1px 0 rgba(0,0,0,0.35),
-        2px 2px 0 rgba(0,0,0,0.25),
-        3px 3px 0 rgba(0,0,0,0.15);
-}
+    .deckSpace:not(:empty) {
+        box-shadow:
+            1px 1px 0 rgba(0,0,0,0.35),
+            2px 2px 0 rgba(0,0,0,0.25),
+            3px 3px 0 rgba(0,0,0,0.15);
+    }
 
-.game-freecell .deckSpace:empty {
-    visibility: hidden;
-}
+    .deckSpace:empty {
+        visibility: hidden;
+    }
 
-.game-freecell .tableau {
-    display: grid;
-    grid-template-columns: repeat(8, var(--card-w));
-    gap: var(--gap);
-    justify-content: center;
-}
+    .tableau {
+        display: grid;
+        grid-template-columns: repeat(8, var(--card-w));
+        gap: var(--gap);
+        justify-content: center;
+    }
 
-.game-freecell .column {
-    position: relative;
-    min-height: calc(350px * var(--zoom));
-    width: var(--card-w);
-}
+    .column {
+        position: relative;
+        min-height: calc(350px * var(--zoom));
+        width: var(--card-w);
+    }
 
-.game-freecell .column .card {
-    top: calc(var(--stack-index) * var(--fan));
-    left:0;
-    right:0;
-    margin:0 auto;
-}
+    .column .card {
+        top: calc(var(--stack-index) * var(--fan));
+        left:0;
+        right:0;
+        margin:0 auto;
+    }
 
-.game-freecell .foundation .card,
-.game-freecell .freecell .card,
-.game-freecell .deckSpace .card {
-    top: 0;
+    .foundation .card,
+    .freecell .card,
+    .deckSpace .card {
+        top: 0;
+    }
 }

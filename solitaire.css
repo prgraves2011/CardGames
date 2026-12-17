@@ -1,69 +1,67 @@
-:root {
-    --fan-x: calc(25px*var(--zoom));
-}
+.game-solitaire {
+    .top-row {
+        display: flex;
+        justify-content: center;
+        gap: calc((2 * var(--gap) + var(--card-w)) * var(--zoom));
+        margin-bottom: calc(24px * var(--zoom));
+    }
 
-.game-solitaire .top-row {
-    display: flex;
-    justify-content: center;
-    gap: calc((2 * var(--gap) + var(--card-w)) * var(--zoom));
-    margin-bottom: calc(24px * var(--zoom));
-}
+    .deck-set,
+    .foundations {
+        display: flex;
+        gap: calc(var(--gap) * var(--zoom));
+    }
 
-.game-solitaire .deck-set,
-.game-solitaire .foundations {
-    display: flex;
-    gap: calc(var(--gap) * var(--zoom));
-}
+    .foundation {
+        position: relative;
+        width: var(--card-w);
+        height: var(--card-h);
+        border-radius: 6px;
+        background-color: var(--deepColour);
+    }
 
-.game-solitaire .foundation {
-    position: relative;
-    width: var(--card-w);
-    height: var(--card-h);
-    border-radius: 6px;
-    background-color: var(--deepColour);
-}
+    .deck,
+    .discard {
+        position: relative;
+        box-sizing: border-box;
+        width: var(--card-w);
+        height: var(--card-h);
+        border-radius: 6px;
+    }
 
-.game-solitaire .deck,
-.game-solitaire .discard {
-    position: relative;
-    box-sizing: border-box;
-    width: var(--card-w);
-    height: var(--card-h);
-    border-radius: 6px;
-}
+    .deck {
+        background-color: var(--deepColour);
+    }
 
-.game-solitaire .deck {
-    background-color: var(--deepColour);
-}
+    .solitaire-tableau {
+        display: grid;
+        grid-template-columns: repeat(7, var(--card-w));
+        gap: var(--gap);
+        justify-content: center;
+    }
 
-.game-solitaire .solitaire-tableau {
-    display: grid;
-    grid-template-columns: repeat(7, var(--card-w));
-    gap: var(--gap);
-    justify-content: center;
-}
+    .column {
+        position: relative;
+        min-height: calc(500px * var(--zoom));
+        width: var(--card-w);
+    }
 
-.game-solitaire .column {
-    position: relative;
-    min-height: calc(500px * var(--zoom));
-    width: var(--card-w);
-}
+    .column .card {
+        top: calc(var(--stack-index) * var(--fan));
+        left: 0;
+    }
 
-.game-solitaire .column .card {
-    top: calc(var(--stack-index) * var(--fan));
-    left: 0;
-}
+    .foundation .card,
+    .deck .card,
+    .discard .card {
+        top: 0;
+    }
 
-.game-solitaire .foundation .card,
-.game-solitaire .deck .card,
-.game-solitaire .discard .card {
-    top: 0;
-}
+    .card[data-face-down] {
+        content: var(--cardBack)
+    }
 
-.game-solitaire .card[data-face-down] {
-    content: var(--cardBack)
-}
-
-.game-solitaire .discard .card {
-    left: calc(max(0, var(--stack-index) - var(--pile-size) + min(var(--pile-size), 3)) * var(--fan-x));
+    .discard .card {
+        left: calc(max(0, var(--stack-index) - var(--pile-size) + min(var(--pile-size), 3)) * var(--fan-x));
+    }
 }
