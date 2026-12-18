@@ -32,19 +32,18 @@
             <button class="zoom-btn" id="fit-btn" onclick="toggleAutoFit()" aria-label="Fit to Window">&#9974;</button>
         </div>        
     </div>
-    <div id="games-panel">
-        <div class="menu-buttons">
-            <button class="menu-btn" id="btn-solitaire" onclick="loadGame('solitaire')">Solitaire</button>
-            <button class="menu-btn" id="btn-freecell" onclick="loadGame('freecell')">Freecell</button>
-        </div>        
+    <div id="games-panel" class="menu-buttons">
+        <button class="menu-btn" id="btn-solitaire" onclick="loadGame('solitaire')">Solitaire</button>
+        <button class="menu-btn" id="btn-freecell" onclick="loadGame('freecell')">Freecell</button>     
+    </div>
+    <div id="game-controls">
+        <button id="reset-btn" class="menu-btn" aria-label="reset" onclick="resetCurrentGame()">&#8635;</button>
+        <button id="undo-btn" class="menu-btn" aria-label="undo" onclick="undo()">&#8617;</button>
+        <button id="redo-btn" class="menu-btn" aria-label="redo" onclick="redo()">&#8618;</button>
+        <button id="auto-btn" class="menu-btn" aria-label="Auto move" onclick="autoSeq()">&#8648;</button>         
     </div>
     <div id="site-controls">
-        <div id="game-controls">
-            <button id="reset-btn" class="menu-btn" aria-label="reset" onclick="resetCurrentGame()">&#8635;</button>
-            <button id="undo-btn" class="menu-btn" aria-label="undo" onclick="undo()">&#8617;</button>
-            <button id="redo-btn" class="menu-btn" aria-label="redo" onclick="redo()">&#8618;</button>            
-        </div>
-        <button id="games-btn" class="menu-btn" aria-label="game selection" aria-expanded="false" aria-controls="games-menu">&#9827;</button>
+        <button id="games-btn" class="menu-btn" aria-label="game selection" aria-expanded="false" aria-controls="games-panel">&#9827;</button>
         <button id="settings-btn" class="menu-btn" aria-label="settings" aria-expanded="false" aria-controls="settings-panel">&#9728;</button>
     </div>
 </body>

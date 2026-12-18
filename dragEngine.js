@@ -5,6 +5,7 @@ let isDealing = false;
 let skipDeal = false;
 let dealCounter = 0;
 let won = false;
+let autoRun = false;
 
 // Move History
 class MoveHistory {
@@ -36,7 +37,7 @@ class MoveHistory {
 let moveHistory = new MoveHistory();
 
 document.addEventListener('keydown', e => {
-    if(!currentGameRules || isDealing) return;
+    if(!currentGameRules || isDealing || autoRun) return;
     if (!(e.ctrlKey || e.metaKey)) return;
     const key = e.key.toLowerCase();
     if (key === 'z' && !e.shiftKey){
@@ -49,6 +50,7 @@ document.addEventListener('keydown', e => {
     }
 );
 function undo() {
+    if(autoRun) return;
     const move = moveHistory.undo();
     if (!move) {
         console.log('Nothing to undo.');
@@ -58,6 +60,7 @@ function undo() {
     commitMove(move.dest,move.source,move.stack,false);
 }
 function redo() {
+    if(autoRun) return;
     const move = moveHistory.redo();
     if (!move) {console.log('Nothing to redo.'); return;}
         commitMove(move.source,move.dest,move.stack,false);
@@ -101,7 +104,7 @@ let dragStarted = false;
 // pointer-down
 document.addEventListener('pointerdown',startDrag);
 function startDrag(e) {
-    if(!currentGameRules || isDealing || won) return;
+    if(!currentGameRules || isDealing || won || autoRun) return;
 
     const card = e.target.closest('.card');
     if (!card) return;
@@ -222,7 +225,7 @@ function abortDrag(){
 
 // Double-click helpers
 document.addEventListener('dblclick', e => {
-    if(!currentGameRules || isDealing || won) return;
+    if(!currentGameRules || isDealing || won || autoRun) return;
 
     const card = e.target.closest('.card');
     if(!card) return;
@@ -255,6 +258,34 @@ function findValidFoundation(card){
     const foundations = document.querySelectorAll('.foundation');
     return [...foundations].find(foundation => currentGameRules.canDropOnFoundation([card],foundation));
 }
+async function autoSeq() {
+    if(!currentGameRules || isDealing || won || autoRun) return;
+    autoRun = true;
+    try {
+        let moved = true;
+        while(moved && !won) {
+            moved = false;
+        const sources = Object.values(piles).filter(pile => (
+            pile.kind === 'column' ||
+            pile.kind === 'freecell' ||
+            pile.kind === 'discard') &&
+            !pile.isEmpty
+        );            
+            for(const pile of sources) {
+                const source = document.getElementById(pile.id);
+                const card = source.lastElementChild;
+                const target = findValidFoundation(card);
+                if(target) {
+                    await commitMove(source,target,[card]);
+                    moved = true;
+                    break;
+                }
+            }
+        }
+    } finally {
+        autoRun = false;
+    }
+}
 
 // Decks and dealing
 const DEAL_GAP = 60;
@@ -274,6 +305,7 @@ function cancelDeal(){
 
 async function animateDeal(steps,deckEl) {
     cancelDeal();
+    skipDeal = false;
     const myDeal = dealCounter;
     isDealing = true;
     const flights = [];

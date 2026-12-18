@@ -113,7 +113,6 @@ async function dealFreecell() {
     abortDrag();
     stopCascade();
     cancelDeal();
-    skipDeal = false;
     moveHistory.clear();
     buildFreecellPiles();
     renderAll();

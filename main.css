@@ -98,17 +98,26 @@ body {
 }
 #game-controls {
     display: none;
+    position: fixed;
+    left: 10px;
+    bottom: 10px;
+    z-index: var(--settings-btn-zindex);
     flex-direction: column;
     gap: 10px;
 }
 body.game-loaded #game-controls {
     display: flex;
 }
+body:has(#games-panel.open) #game-controls {
+    display: none;
+}
+
 #games-btn,
 #settings-btn,
 #reset-btn,
 #undo-btn,
-#redo-btn {
+#redo-btn,
+#auto-btn {
     font-size: 40px;
     width: 56px;
     height: 56px;
@@ -127,6 +136,7 @@ body.game-loaded #game-controls {
     margin: auto;
     width: fit-content;
     height: fit-content;
+    gap: 8px;
 }
 #settings-panel {
     bottom: 10px;
@@ -153,7 +163,6 @@ body.game-loaded #game-controls {
     cursor: pointer;
 }
 
-.menu-buttons,
 .theme-toggle,
 .zoom-control {
     display: flex;
@@ -175,8 +184,7 @@ body.game-loaded #game-controls {
 }
 
 .menu-btn,
-.zoom-btn,
-.win-btn {
+.zoom-btn {
     background-color: var(--bgColour);
     color: var(--deepColour);
     font-weight: bold;
