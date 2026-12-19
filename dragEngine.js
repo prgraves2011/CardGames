@@ -177,8 +177,10 @@ function dropStack(e){
     releaseStack(target);
 }
 function releaseStack(target){
-    commitMove(sourceContainer,target,draggedStack);
+    const source = sourceContainer;
+    const landed = commitMove(source,target,draggedStack);
     cleanupDrag();
+    if(target !== source) landed.then(() => autoSeq({safeOnly: true}));
 }
 function validateMove(rules,dropTarget,stack){
     if(!dropTarget) return sourceContainer;
@@ -234,19 +236,20 @@ document.addEventListener('dblclick', e => {
 function autoMove(card) {
     const source = card.parentElement;
     if(card !== source.lastElementChild) return; // Cannot move a card from mid-stack
+    if(!currentGameRules.canPickup([card])) return;
     if(source.classList.contains('foundation')) return; // Nothing moves from foundations
 
     // Check valid foundation
     const foundation = findValidFoundation(card);
     if (foundation){
-        commitMove(source,foundation,[card]);
+        commitMove(source,foundation,[card]).then(() => autoSeq({safeOnly: true}));
         return;
     }
 
     // Check freecells
     const freecell = findEmptyFreecell(card);
     if(freecell && !source.classList.contains('freecell')){
-        commitMove(source,freecell,[card]);
+        commitMove(source,freecell,[card]).then(() => autoSeq({safeOnly: true}));
         return;
     }
 }
@@ -258,33 +261,50 @@ function findValidFoundation(card){
     const foundations = document.querySelectorAll('.foundation');
     return [...foundations].find(foundation => currentGameRules.canDropOnFoundation([card],foundation));
 }
-async function autoSeq() {
-    if(!currentGameRules || isDealing || won || autoRun) return;
+async function autoSeq({ safeOnly = false } = {}) {
+    if (!currentGameRules || isDealing || won || autoRun) return;
     autoRun = true;
     try {
         let moved = true;
-        while(moved && !won) {
+        while (moved && !won) {
             moved = false;
-        const sources = Object.values(piles).filter(pile => (
-            pile.kind === 'column' ||
-            pile.kind === 'freecell' ||
-            pile.kind === 'discard') &&
-            !pile.isEmpty
-        );            
-            for(const pile of sources) {
+
+            // rebuilt every pass: the last move may have emptied a pile or uncovered a card
+            const sources = Object.values(piles).filter(pile =>
+                (pile.kind === 'column' || pile.kind === 'freecell' || pile.kind === 'discard') &&
+                !pile.isEmpty
+            );
+
+            for (const pile of sources) {
                 const source = document.getElementById(pile.id);
                 const card = source.lastElementChild;
                 const target = findValidFoundation(card);
-                if(target) {
-                    await commitMove(source,target,[card]);
+
+                if (target && (!safeOnly || isSafeHome(card))) {
+                    await commitMove(source, target, [card]);
                     moved = true;
-                    break;
+                    break;              // start a fresh pass from the new board
                 }
             }
         }
     } finally {
-        autoRun = false;
+        autoRun = false;                // always cleared, however the run ends
     }
+}
+function suitScore(suit) {
+    const foundation = Object.values(piles).find(pile =>
+        pile.kind === 'foundation' &&
+        !pile.isEmpty &&
+        parseCardData(pile.top).suit === suit
+    );
+    return foundation ? foundation.size : 0;
+}
+function isSafeHome(card) {     // element => Y/N
+    const {rank,suit} = parseCard(card);
+    const value = rank_val[rank];
+    if(value <= 2) return true;
+    const otherSuits = Object.keys(suitColor).filter(s => suitColor[s] !== suitColor[suit]);    
+    return otherSuits.every(s => suitScore(s) >= value -1);
 }
 
 // Decks and dealing
