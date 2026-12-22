@@ -114,7 +114,12 @@ async function newSolitaireGame() {
     renderAll();       // draw full deck and empty columns
     const steps = dealSolitaire(); // deal data only
     const finished = await animateDeal(steps, document.getElementById('deck'));
-    if(finished) renderAll();
+    if(finished) {
+        renderAll();
+        await autoSeq({safeOnly: true});
+        updateHints();
+        moveHistory.clear();
+    }
     drawFromStock();
 }
 
@@ -180,13 +185,14 @@ const solitaireRules = {
 };
 
 function drawFromStock() {
-    if(isDealing || won) return;
+    if(isDealing || won || autoRun) return;
     if(piles.deck.isEmpty) {
         piles.discard.turnOver(piles.deck, piles.discard.size);
     } else piles.deck.turnOver(piles.discard, drawCount);
     renderPile(piles.deck);
     renderPile(piles.discard);
     moveHistory.clear();
+    autoSeq({safeOnly: true});
 }
 
 function debugWinSolitaire() {

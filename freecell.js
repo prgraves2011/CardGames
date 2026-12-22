@@ -118,7 +118,12 @@ async function dealFreecell() {
     renderAll();
     const steps = dealFreecellCards();
     const finished = await animateDeal(steps, document.getElementById('deck'));
-    if(finished) renderAll();
+    if(finished) {
+        renderAll();
+        await autoSeq({safeOnly: true});
+        updateHints();
+        moveHistory.clear();
+    }
 }
 
 function buildFreecellPiles() {

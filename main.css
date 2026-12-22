@@ -283,3 +283,19 @@ body:has(#games-panel.open) #game-controls {
 .win-dialogue::backdrop {
     background-color: rgba(0,0,0,0.5);
 }
+
+.column.has-move::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+
+    /* just below the top card: the last card starts at (cards - 1) × fan */
+    top: calc((var(--pile-size) - 1) * var(--fan) + var(--card-h) + var(--gap) / 2);
+
+    width: calc(var(--card-w) * 0.3);
+    height: calc(6px * var(--zoom));
+    border-radius: calc(3px * var(--zoom));
+    background-color: var(--deepColour);
+    pointer-events: none;
+}

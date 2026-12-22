@@ -75,6 +75,7 @@ function commitMove(sourceCon,destCon,stack,record=true) {
     return Promise.all(landings)
         .then(() => {
             if(destCon.classList.contains('foundation')) checkWin();
+            updateHints();
         });
 }
 
@@ -260,6 +261,24 @@ function findEmptyFreecell(card) {
 function findValidFoundation(card){
     const foundations = document.querySelectorAll('.foundation');
     return [...foundations].find(foundation => currentGameRules.canDropOnFoundation([card],foundation));
+}
+function findColumnMove(columnEl) {
+    const cards = [...columnEl.children];
+    const others = [...document.querySelectorAll('.column')]
+        .filter(col => col !== columnEl && col.children.length > 0);
+    for (let i = cards.length -1; i >= 0; i--) {
+        const stack = getMovingStack(cards[i]);
+        if (!currentGameRules.canPickup(stack)) break;
+        for (const col of others) {
+            if (currentGameRules.canDropOnColumn(stack, col)) return col;
+        }
+    }
+    return null;
+}
+function updateHints() {
+    document.querySelectorAll('.column').forEach(col => {
+        col.classList.toggle('has-move', findColumnMove(col) !== null);
+    });
 }
 async function autoSeq({ safeOnly = false } = {}) {
     if (!currentGameRules || isDealing || won || autoRun) return;
