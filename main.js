@@ -178,3 +178,8 @@ function setActiveThemeButton(activeButton){
 function applyTheme(themeName){
     document.documentElement.setAttribute('data-theme',themeName);
 }
+function toggleDark() {
+    const dark = document.documentElement.classList.toggle('dark');
+    document.getElementById('dark-btn').setAttribute('aria-pressed', dark);
+    try { localStorage.setItem('dark', dark ? 'on' : 'off');} catch {}
+}

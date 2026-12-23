@@ -253,3 +253,18 @@ function pileOf(el) { return piles[el.id];} // element => {pile}
 function pilesOfKind(kind) {
     return Object.values(piles).filter(p => p.kind === kind);
 }
+
+
+// SOLVER
+
+function snapshot() {
+    const pairs = Object.entries(piles);
+    const newPairs = pairs.map(([id, pile]) => {
+        const data = { names: pile.names };        // every pile
+        if (pile.kind === 'column') {
+            data.faceDownCards = pile.faceDownCards;       // columns only
+        }
+        return [id, data];                 // the new pair
+    });
+    return Object.fromEntries(newPairs);
+}

@@ -26,33 +26,32 @@
     --fan-x: calc(25px*var(--zoom));
     --gap: calc(16px*var(--zoom));
 
-    /* each theme sets the BASE colours - these change instantly */
-    --deepBase: rgb(25, 42, 86);
-    --bgBase: lightblue;
-
-    /* the animated colours follow the base colours, blending over 0.6s */
-    --deepColour: var(--deepBase);
-    --bgColour: var(--bgBase);
+    --deepColour: var(--themeDark);
+    --bgColour: var(--themeLight);
 }
 :root[data-theme="blue"] {
-    --deepColour: rgb(25, 42, 86);
-    --bgColour: lightblue;
-    --cardBack: url('cards/rearBlue.png')
+    --themeDark: rgb(25, 42, 86);
+    --themeLight: lightblue;
+    --cardBack: url('cards/rearBlue.png');
 }
 :root[data-theme="green"] {
-    --deepColour: rgb(26, 54, 45);
-    --bgColour: aquamarine;
+    --themeDark: rgb(26, 54, 45);
+    --themeLight: aquamarine;
     --cardBack: url('cards/rearGreen.png')
 }
 :root[data-theme="brown"] {
-    --deepColour: rgb(71, 33, 8);
-    --bgColour: rgb(255, 231, 201);
+    --themeDark: rgb(71, 33, 8);
+    --themeLight: rgb(255, 231, 201);
     --cardBack: url('cards/rearRed.png')
 }
 :root[data-theme="black"] {
-    --deepColour: rgb(44, 44, 44);
-    --bgColour: rgb(206, 206, 206);
+    --themeDark: rgb(44, 44, 44);
+    --themeLight: rgb(206, 206, 206);
     --cardBack: url('cards/rearBlack.png')
+}
+:root.dark {
+    --deepColour: var(--themeLight);
+    --bgColour: var(--themeDark);
 }
 
 body {
@@ -252,6 +251,13 @@ body:has(#games-panel.open) #game-controls {
 
 .theme-black {
     background-color: rgb(206, 206, 206);
+}
+#dark-btn {
+    background: linear-gradient(to bottom right,
+        var(--deepColour) 50%,
+        var(--bgColour) 50%
+    );
+    border: solid 1px var(--deepColour);
 }
 
 #welcome {
