@@ -289,13 +289,17 @@ body:has(#games-panel.open) #game-controls {
     position: absolute;
     left: 50%;
     transform: translateX(-50%);
-
-    /* just below the top card: the last card starts at (cards - 1) × fan */
     top: calc((var(--pile-size) - 1) * var(--fan) + var(--card-h) + var(--gap) / 2);
-
     width: calc(var(--card-w) * 0.3);
     height: calc(6px * var(--zoom));
     border-radius: calc(3px * var(--zoom));
     background-color: var(--deepColour);
     pointer-events: none;
+}
+body.hints-off .column.has-move::after {
+    display: none;
+}
+
+#hints-btn[aria-pressed="false"] {
+    opacity: 0.5;
 }

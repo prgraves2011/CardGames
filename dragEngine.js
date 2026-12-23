@@ -264,14 +264,17 @@ function findValidFoundation(card){
 }
 function findColumnMove(columnEl) {
     const cards = [...columnEl.children];
+    if (cards.length === 0) return null;
     const others = [...document.querySelectorAll('.column')]
         .filter(col => col !== columnEl && col.children.length > 0);
-    for (let i = cards.length -1; i >= 0; i--) {
-        const stack = getMovingStack(cards[i]);
-        if (!currentGameRules.canPickup(stack)) break;
-        for (const col of others) {
-            if (currentGameRules.canDropOnColumn(stack, col)) return col;
-        }
+    let start = cards.length - 1;
+    while (start > 0 && currentGameRules.canPickup(getMovingStack(cards[start - 1]))) {
+        start--;
+    }
+    const stack = getMovingStack(cards[start]);
+    if (!currentGameRules.canPickup(stack)) return null;
+    for (const col of others) {
+        if (currentGameRules.canDropOnColumn(stack, col)) return col;
     }
     return null;
 }

@@ -76,6 +76,12 @@ function resetCurrentGame() {
 document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('settings-btn').addEventListener('click',toggleSettings);
     document.getElementById('games-btn').addEventListener('click',gamesMenu);
+    let saved = null;
+    try { saved = localStorage.getItem('hints'); } catch {}
+    if (saved === 'off') {
+        document.body.classList.add('hints-off');
+        document.getElementById('hints-btn').setAttribute('aria-pressed', false);
+    }
 });
 function toggleSettings() {
     const isOpen = document.getElementById('settings-panel').classList.toggle('open');
@@ -104,6 +110,11 @@ document.addEventListener('click', (e) => {
 
     closeSettingsMenu();
 });
+function toggleHints() {
+    const off = document.body.classList.toggle('hints-off');
+    document.getElementById('hints-btn').setAttribute('aria-pressed', !off);
+    try { localStorage.setItem('hints', off ? 'off' : 'on'); } catch {}
+}
 
 // zoom control
 const BOARD_W = 968;
