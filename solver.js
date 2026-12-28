@@ -31,6 +31,14 @@ function stateKey(state) {
     return JSON.stringify([state.columns,cells,state.foundations]);
 }
 
+// state, {card} => position of the first foundation that takes the card, or -1
+function findHome(state, card) {
+    return state.foundations.findIndex(foundation => {
+        const top = foundation.at(-1);
+        return canGoOnFoundation(top ? parseCardData(top) : null, card);    // null if empty: only an ace may go there
+    });
+}
+
 function getMoves(state) {
     const moves = [];   //initiall array
 
@@ -43,10 +51,7 @@ function getMoves(state) {
         const from = `col-${i}`;            //id of the source column, e.g. 'col-3'
         const card = parseCardData(column.at(-1));  //the top card as an object, e.g. {rank:'2', suit:'S'}
         
-        const home = state.foundations.findIndex(foundation => {    //position of the first foundation that takes the card, or -1
-            const top = foundation.at(-1);
-            return canGoOnFoundation(top ? parseCardData(top) : null, card);    //give null if the foundation is empty, as only an ace may go there
-        });
+        const home = findHome(state,card);
         if(home !== -1) {   //list move if foundation is valid
             const to = `foundation-${home}`;
             moves.push({from,to,count:1});
