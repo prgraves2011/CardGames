@@ -38,8 +38,10 @@ function getMoves(state) {
     
     state.columns.forEach((column,i) => {
         if(column.length === 0) return;     //skip empty columns
+
         const from = `col-${i}`;            //id of the source column, e.g. 'col-3'
         const card = parseCardData(column.at(-1));  //the top card as an object, e.g. {rank:'2', suit:'S'}
+        
         const home = state.foundations.findIndex(foundation => {    //position of the first foundation that takes the card, or -1
             const top = foundation.at(-1);
             return canGoOnFoundation(top ? parseCardData(top) : null, card);    //give null if the foundation is empty, as only an ace may go there
@@ -52,6 +54,17 @@ function getMoves(state) {
             const to = `freecell-${cell}`;
             moves.push({from,to,count:1});
         }
+
+        // target columns other than source column
+        state.columns.forEach((target,j) => {
+            if(i === j) return;
+            if(target.length === 0) return;
+            const targetTop = parseCardData(target.at(-1)); // get target col's top card
+            if(isValidChild(targetTop,card)) {
+                const to = `col-${j}`;
+                moves.push({from,to,count:1});
+            }
+        });
     });
     return moves;   //return filled out list of valid moves
 }
