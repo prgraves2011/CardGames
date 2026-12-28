@@ -32,24 +32,26 @@ function stateKey(state) {
 }
 
 function getMoves(state) {
-    const moves = [];
-    const cell = state.freecells.indexOf(null);
+    const moves = [];   //initiall array
+
+    const cell = state.freecells.indexOf(null); //position of the first empty freecell, or -1
+    
     state.columns.forEach((column,i) => {
-        if(column.length === 0) return;
-        const from = `col-${i}`;
-        const card = parseCardData(column.at(-1));
-        const home = state.foundations.findIndex(foundation => {
+        if(column.length === 0) return;     //skip empty columns
+        const from = `col-${i}`;            //id of the source column, e.g. 'col-3'
+        const card = parseCardData(column.at(-1));  //the top card as an object, e.g. {rank:'2', suit:'S'}
+        const home = state.foundations.findIndex(foundation => {    //position of the first foundation that takes the card, or -1
             const top = foundation.at(-1);
-            return canGoOnFoundation(top ? parseCardData(top) : null, card);
+            return canGoOnFoundation(top ? parseCardData(top) : null, card);    //give null if the foundation is empty, as only an ace may go there
         });
-        if(home !== -1) {
+        if(home !== -1) {   //list move if foundation is valid
             const to = `foundation-${home}`;
             moves.push({from,to,count:1});
         }
-        if(cell !== -1){
+        if(cell !== -1){    //list move iff freecell is valid
             const to = `freecell-${cell}`;
             moves.push({from,to,count:1});
         }
     });
-    return moves;
+    return moves;   //return filled out list of valid moves
 }
