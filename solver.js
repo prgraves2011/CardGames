@@ -39,9 +39,18 @@ function findHome(state, card) {
     });
 }
 
+function findColumns(state,card) {
+    const colIndexes = [];
+    state.columns.forEach((column,index) => {
+        if(column.length ===0) return;
+        const topCard = parseCardData(column.at(-1));
+        if(isValidChild(topCard,card)) colIndexes.push(index);
+    });
+    return colIndexes;
+}
+
 function getMoves(state) {
     const moves = [];   //initiall array
-
     const cell = state.freecells.indexOf(null); //position of the first empty freecell, or -1
     const emptyCol = state.columns.findIndex(col => col.length ===0); //find first empty column
 
@@ -66,14 +75,9 @@ function getMoves(state) {
         }
 
         // target columns other than source column
-        state.columns.forEach((target,j) => {
-            if(i === j) return;
-            if(target.length === 0) return;
-            const targetTop = parseCardData(target.at(-1)); // get target col's top card
-            if(isValidChild(targetTop,card)) {
-                const to = `col-${j}`;
-                moves.push({from,to,count:1});
-            }
+        findColumns(state,card).forEach(j => {
+            const to = `col-${j}`;
+            moves.push({from,to,count:1});
         });
     });
     //moving a card from freecels...
@@ -81,22 +85,15 @@ function getMoves(state) {
         if(name === null) return;
         const card = parseCardData(name);
         const from = `freecell-${k}`;
-        const home = state.foundations.findIndex(foundation => {    //position of the first foundation that takes the card, or -1
-            const top = foundation.at(-1);
-            return canGoOnFoundation(top ? parseCardData(top) : null, card);    //give null if the foundation is empty, as only an ace may go there
-        });
+        const home = findHome(state,card);
         if(home !== -1) {   //list move if foundation is valid
             const to = `foundation-${home}`;
             moves.push({from,to,count:1});
         }
         // target columns other than source column
-        state.columns.forEach((target,l) => {
-            if(target.length === 0) return;
-            const targetTop = parseCardData(target.at(-1)); // get target col's top card
-            if(isValidChild(targetTop,card)) {
-                const to = `col-${l}`;
-                moves.push({from,to,count:1});
-            }
+        findColumns(state,card).forEach(l => {
+            const to = `col-${l}`;
+            moves.push({from,to,count:1});
         });
         //empty columns
         if(emptyCol !== -1) { //list move if column is empty
@@ -105,4 +102,22 @@ function getMoves(state) {
         }
     });
     return moves;   //return filled out list of valid moves
+}
+
+function runLength(column) {
+    let count = 1;
+    while(
+        count <= column.length &&
+        isValidRun(column.slice(column.length - count).map(parseCardData))
+    ) {
+        count++;
+    }
+    return count - 1;
+}
+
+function maxRun(state,toEmpty) {
+    const cells = state.freecells.filter(cell => cell === null).length;
+    let cols = state.columns.filter(col => col.length === 0).length;
+    if(toEmpty) cols--;
+    return (cells + 1) * 2 ** cols;
 }
