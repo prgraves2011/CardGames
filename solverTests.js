@@ -20,6 +20,16 @@ const test6 = {
     freecells: ['3C', null, null, null],
     foundations: [[], [], [], []]
 }; 
+const test7 = {                                           // the example: moves of 1 and 3 cards
+    columns: [['5C','JD','10S','9H'], ['QS'], ['10C']],
+    freecells: [null, null, '7S', '2C'],
+    foundations: [[], [], [], []]
+};
+const test8 = {                                           // too little space for the run
+    columns: [['5C','JD','10S','9H'], ['QS'], []],
+    freecells: ['7S', '2C', '7C', '2S'],
+    foundations: [[], [], [], []]
+};
 
 function testMoves(){
     const boards = [
@@ -74,6 +84,8 @@ function testMaxRun() {
         [test5, true, 2],
         [test6, false, 8],                                // 3 cells, 1 column
         [test6, true, 4],
+        [test7, true, 5],
+        [test8, true, 5],
         [twoCells, false, 6],
         [twoCells, true, 3],
         [allCells, false, 5]                              // cells only
@@ -81,5 +93,15 @@ function testMaxRun() {
     cases.forEach(([board, toEmpty, expected], i) => {
         const got = maxRun(board, toEmpty);
         console.log(i, 'toEmpty', toEmpty, 'expected', expected, 'got', got, expected === got);
+    });
+}
+
+// () => nothing; logs whether every legal move keeps all the cards and leaves the original alone
+function testApply() {
+    const cards = s => [...s.columns.flat(), ...s.freecells.filter(c => c !== null), ...s.foundations.flat()].sort().join(' ');
+    [test3, test4, test5, test6, test7, test8].forEach((board, i) => {
+        const before = JSON.stringify(board);
+        const kept = getMoves(board).every(move => cards(applyMove(board, move)) === cards(board));
+        console.log(i, 'cards kept', kept, 'original unchanged', JSON.stringify(board) === before);
     });
 }

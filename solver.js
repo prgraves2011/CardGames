@@ -50,6 +50,8 @@ function findColumns(state,card) {
 }
 
 function getMoves(state) {
+    const limit = maxRun(state,false);
+    const emptyLimit = maxRun(state,true);
     const moves = [];   //initiall array
     const cell = state.freecells.indexOf(null); //position of the first empty freecell, or -1
     const emptyCol = state.columns.findIndex(col => col.length ===0); //find first empty column
@@ -65,20 +67,21 @@ function getMoves(state) {
             const to = `foundation-${home}`;
             moves.push({from,to,count:1});
         }
-        if(cell !== -1){    //list move if freecell is valid
-            const to = `freecell-${cell}`;
-            moves.push({from,to,count:1});
-        }
-        if(emptyCol !== -1 && column.length > 1) { //list move if column is empty
-            const to = `col-${emptyCol}`;
-            moves.push({from,to,count:1});
-        }
 
-        // target columns other than source column
-        findColumns(state,card).forEach(j => {
-            const to = `col-${j}`;
-            moves.push({from,to,count:1});
-        });
+        const longest = runLength(column);
+        for(let n = 1; n <= longest; n++) {
+            const lead = parseCardData(column.at(-n));
+            if(n <= limit) {
+                findColumns(state,lead).forEach(j => {
+                    const to = `col-${j}`;
+                    moves.push({from,to,count:n});
+                });
+            }
+            if(emptyCol !== -1&& column.length > n && n <= emptyLimit) {
+                const to = `col-${emptyCol}`;
+                moves.push({from,to,count:n});
+            }
+        }
     });
     //moving a card from freecels...
     state.freecells.forEach((name,k) => {
@@ -102,6 +105,31 @@ function getMoves(state) {
         }
     });
     return moves;   //return filled out list of valid moves
+}
+// state, {from, to, count} => new state after the move; the original is unchanged
+function applyMove(state, move) {
+    const next = copyState(state);
+    const [fromKind, fromIndex] = move.from.split('-');   // 'col-0' => 'col', '0'
+    const [toKind, toIndex] = move.to.split('-');
+
+    // take the cards: always an array of names
+    let taken;
+    if (fromKind === 'col') {
+        taken = next.columns[fromIndex].splice(-move.count);
+    } else {
+        taken = [next.freecells[fromIndex]];
+        next.freecells[fromIndex] = null;
+    }
+
+    // put the cards
+    if (toKind === 'freecell') {
+        next.freecells[toIndex] = taken[0];
+    } else if (toKind === 'col') {
+        next.columns[toIndex].push(...taken);
+    } else {
+        next.foundations[toIndex].push(...taken);
+    }
+    return next;
 }
 
 function runLength(column) {
