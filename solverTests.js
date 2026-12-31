@@ -105,3 +105,35 @@ function testApply() {
         console.log(i, 'cards kept', kept, 'original unchanged', JSON.stringify(board) === before);
     });
 }
+
+const good = {
+    columns: [['KD','QS','JH'], ['9C','5D'], []],
+    freecells: [null, null, null, null],
+    foundations: [['AS','2S'], ['AH'], [], []]
+};
+const bad = {
+    columns: [['2S','KD'], ['AS','JH'], ['AH','9C']],
+    freecells: ['QS', '5D', null, null],
+    foundations: [[], [], [], []]
+};
+const middle = {
+    columns: [['JH','QS'],['9C','5D'],['AH'],['2S']],
+    freecells: [['KD'],null,null,null],
+    foundations: [['AS'],[],[],[]]
+}
+
+const shallow = {
+    columns: [['KD','QC','AS'], ['9C','8S','2H'], ['5D','AC','AD']],
+    freecells: [null, null, null, null],
+    foundations: [['AH'], [], [], []]
+};
+const medium = {
+    columns: [['AS','QC'],['9C','2H','5D'],['KD','AC','AD']],
+    freecells: [null,null,null,null],
+    foundations: [['8S'], ['AH'], [], []]
+};
+const deep = {
+    columns: [['AS','KD','QC'], ['2H','9C','8S'], ['AC','AD','5D']],
+    freecells: [null, null, null, null],
+    foundations: [['AH'], [], [], []]
+};

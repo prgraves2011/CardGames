@@ -1,4 +1,10 @@
 "use strict";
+const HOME_WEIGHT = 10;
+const CELL_WEIGHT = 3
+const COLUMN_WEIGHT = 5;
+const RANKS = ['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+const SUITS = ['H','D','C','S'];
+const BURIED_WEIGHT = 2;
 
 // snapshot => {columns: [[names]], freecells: [name or null], foundations: [[names]]}
 function toSolverState(snap) {
@@ -148,4 +154,30 @@ function maxRun(state,toEmpty) {
     let cols = state.columns.filter(col => col.length === 0).length;
     if(toEmpty) cols--;
     return (cells + 1) * 2 ** cols;
+}
+
+function cardsOnTop(column,name) {
+    const index = column.indexOf(name);
+    if(index === -1) return 0;
+    return column.length - index - 1;
+}
+
+function nextCards(state) {
+    return SUITS.map((suit) => {
+        const pile = state.foundations.find(f => f.at(-1)?.endsWith(suit));
+        return RANKS[pile?.length ?? 0] + suit;
+    })
+}
+
+function buried(state) {
+    return nextCards(state).map(
+        name => state.columns.map(
+            col => cardsOnTop(col,name))).flat().reduce((sum, n) => sum + n, 0);
+}
+
+function score(state) {
+    const home = state.foundations.flat().length;
+    const cells = state.freecells.filter(cell => cell === null).length;
+    const cols = state.columns.filter(col => col.length ===0).length;
+    return home * HOME_WEIGHT + cells * CELL_WEIGHT + cols * COLUMN_WEIGHT - buried(state) * BURIED_WEIGHT;
 }
