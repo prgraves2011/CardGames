@@ -74,6 +74,11 @@ function getMoves(state) {
             moves.push({from,to,count:1});
         }
 
+        if(cell !== -1) {
+            const to = `freecell-${cell}`;
+            moves.push({from,to,count:1});
+        }
+
         const longest = runLength(column);
         for(let n = 1; n <= longest; n++) {
             const lead = parseCardData(column.at(-n));
@@ -180,4 +185,35 @@ function score(state) {
     const cells = state.freecells.filter(cell => cell === null).length;
     const cols = state.columns.filter(col => col.length ===0).length;
     return home * HOME_WEIGHT + cells * CELL_WEIGHT + cols * COLUMN_WEIGHT - buried(state) * BURIED_WEIGHT;
+}
+
+function rankMoves(state) {
+    return getMoves(state)
+        .map(move => {
+            const next = applyMove(state,move);
+            return {move, state:next, score:score(next)};
+        })
+        .sort((a,b) => b.score - a.score);
+}
+
+function isSolved(state) {
+    return state.columns.flat().length === 0 &&
+    state.freecells.every(cell => cell === null);
+}
+
+// state => [moves] that win the game, or null if it gets stuck
+function solveSimple(state) {
+    const moves = [];
+    const seen = new Set([stateKey(state)]);        // keys of every board visited so far
+    let board = state;
+    for(let round = 0; round < 200; round++) {
+        if(isSolved(board)) return moves;
+        const best = rankMoves(board)
+            .find(option => !seen.has(stateKey(option.state)));   // best board not seen before
+        if(!best) return null;                      // no moves, or nowhere new to go
+        moves.push(best.move);
+        board = best.state;
+        seen.add(stateKey(board));
+    }
+    return null;
 }

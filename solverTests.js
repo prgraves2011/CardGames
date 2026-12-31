@@ -137,3 +137,17 @@ const deep = {
     freecells: [null, null, null, null],
     foundations: [['AH'], [], [], []]
 };
+
+const easy = {
+    columns: [['2H','AH'], ['AS','3H'], ['2S']],
+    freecells: [null, null, null, null],
+    foundations: [[], [], [], []]
+};
+
+// () => state  a fresh shuffled FreeCell deal, as plain data
+function randomDeal() {
+    const names = new Deck().shuffle().names;
+    const columns = [[], [], [], [], [], [], [], []];
+    names.forEach((name, i) => columns[i % 8].push(name));
+    return { columns, freecells: [null, null, null, null], foundations: [[], [], [], []] };
+}
