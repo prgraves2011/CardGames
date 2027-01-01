@@ -116,7 +116,8 @@ body:has(#games-panel.open) #game-controls {
 #reset-btn,
 #undo-btn,
 #redo-btn,
-#auto-btn {
+#auto-btn,
+#play-btn {
     font-size: 40px;
     width: 56px;
     height: 56px;

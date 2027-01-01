@@ -3,6 +3,7 @@ const HOME_WEIGHT = 10;
 const CELL_WEIGHT = 3;
 const COLUMN_WEIGHT = 5;
 const BURIED_WEIGHT = 2;
+const BEAM_WIDTH = 100;
 const RANKS = ['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
 const SUITS = ['H','D','C','S'];
 
@@ -167,6 +168,33 @@ function cardsOnTop(column,name) {
     return column.length - index - 1;
 }
 
+function homeCount(state,suit) {
+    return state.foundations.find(f => f.at(-1)?.endsWith(suit))?.length ?? 0;
+}
+
+function isSafe(state,card) {
+    const value = rank_val[card.rank];
+    if(value <= 2) return true;
+    const others = SUITS.filter(s => suitColor[s] !== suitColor[card.suit]);
+    return others.every(s => homeCount(state, s) >= value - 1);
+}
+
+function movingCard(state,move) {
+    const [kind,index] = move.from.split('-');
+    if(kind === 'col') return state.columns[index].at(-1);
+    return state.freecells[index];
+}
+
+function usefulMoves(state) {
+    const all = getMoves(state);
+    const safe = all.find(move =>
+        move.to.startsWith('foundation') &&
+        isSafe(state, parseCardData(movingCard(state, move)))
+    );
+    if(safe) return [safe];
+    return all;
+}
+
 function nextCards(state) {
     return SUITS.map((suit) => {
         const pile = state.foundations.find(f => f.at(-1)?.endsWith(suit));
@@ -188,7 +216,7 @@ function score(state) {
 }
 
 function rankMoves(state) {
-    return getMoves(state)
+    return usefulMoves(state)
         .map(move => {
             const next = applyMove(state,move);
             return {move, state:next, score:score(next)};
@@ -231,7 +259,7 @@ function growBeam(beam) {
 }
 
 // state, number => [moves] that win the game, or null
-function solveBeam(state, width) {
+function solveBeam(state, width = BEAM_WIDTH) {
     let beam = [{state: state, moves: [], score: score(state)}];
     const seen = new Set([stateKey(state)]);        // keys of every board seen so far
     for (let round = 0; round < 200; round++) {

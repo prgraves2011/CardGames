@@ -375,10 +375,17 @@ async function animateDeal(steps,deckEl) {
 // solver
 
 async function playMoves(moves) {
-    for(const move of moves) {
-        const from = document.getElementById(move.from);
-        const to = document.getElementById(move.to);
-        const cards = [...from.children].slice(-move.count);
-        await commitMove(from,to,cards);
+    autoRun = true;
+    const myDeal = dealCounter;
+    try {
+        for(const move of moves) {
+            const from = document.getElementById(move.from);
+            const to = document.getElementById(move.to);
+            const cards = [...from.children].slice(-move.count);
+            await commitMove(from,to,cards);
+            if(myDeal !== dealCounter) return;
+        }        
+    } finally {
+        autoRun = false;
     }
 }

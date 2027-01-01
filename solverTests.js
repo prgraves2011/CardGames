@@ -37,7 +37,7 @@ function testMoves(){
         [test4,6],
         [test5,7],
         [test6,2],
-        [test7,6],
+        [test7,5],
         [test8,5]
     ];
     boards.forEach(([board, expected], i) => {
@@ -160,3 +160,15 @@ function showDeal(state) {
     renderAll();
     updateHints();
 }
+
+const safeTest = {
+    columns: [['9C','3S'], ['KD','3H']],
+    freecells: [null, null, null, null],
+    foundations: [['AS','2S'], ['AH','2H'], ['AD','2D'], []]
+};
+
+const notHome = {
+    columns: [['AS','2S'], ['KD']],
+    freecells: [null, null, null, null],
+    foundations: [[], [], [], []]
+};

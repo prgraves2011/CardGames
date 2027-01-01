@@ -162,3 +162,15 @@ function dealFreecellCards() {
     }
     return steps;
 }
+
+// AUTO play
+// () => Promise  solves the game on the page and plays the solution
+async function autoplay() {
+    if (currentGameRules !== freecellRules || isDealing || won || autoRun) return;
+    const answer = solveBeam(toSolverState(snapshot()), BEAM_WIDTH);                // snapshot, state, solve with 100 boards
+    if (!answer) {
+        alert('No solution found from here.');
+        return;
+    }
+    await playMoves(answer);                         // play it
+}
