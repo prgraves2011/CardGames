@@ -371,3 +371,14 @@ async function animateDeal(steps,deckEl) {
         if (myDeal === dealCounter) isDealing = false;
     }
 }
+
+// solver
+
+async function playMoves(moves) {
+    for(const move of moves) {
+        const from = document.getElementById(move.from);
+        const to = document.getElementById(move.to);
+        const cards = [...from.children].slice(-move.count);
+        await commitMove(from,to,cards);
+    }
+}

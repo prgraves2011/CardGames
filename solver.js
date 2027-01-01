@@ -1,10 +1,10 @@
 "use strict";
 const HOME_WEIGHT = 10;
-const CELL_WEIGHT = 3
+const CELL_WEIGHT = 3;
 const COLUMN_WEIGHT = 5;
+const BURIED_WEIGHT = 2;
 const RANKS = ['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
 const SUITS = ['H','D','C','S'];
-const BURIED_WEIGHT = 2;
 
 // snapshot => {columns: [[names]], freecells: [name or null], foundations: [[names]]}
 function toSolverState(snap) {
@@ -214,6 +214,39 @@ function solveSimple(state) {
         moves.push(best.move);
         board = best.state;
         seen.add(stateKey(board));
+    }
+    return null;
+}
+
+function growEntry(entry) {
+    return rankMoves(entry.state).map(option => ({
+        state: option.state,
+        moves: [...entry.moves, option.move],
+        score: option.score
+    }));
+}
+
+function growBeam(beam) {
+    return beam.flatMap(growEntry);
+}
+
+// state, number => [moves] that win the game, or null
+function solveBeam(state, width) {
+    let beam = [{state: state, moves: [], score: score(state)}];
+    const seen = new Set([stateKey(state)]);        // keys of every board seen so far
+    for (let round = 0; round < 200; round++) {
+        const winner = beam.find(entry => isSolved(entry.state));
+        if (winner) return winner.moves;
+        beam = growBeam(beam)
+            .filter(entry => {
+                const key = stateKey(entry.state);
+                if (seen.has(key)) return false;    // been here before: drop it
+                seen.add(key);                      // remember it
+                return true;                        // a new board: keep it
+            })
+            .sort((a, b) => b.score - a.score)
+            .slice(0, width);
+        if (beam.length === 0) return null;         // nowhere left to go
     }
     return null;
 }

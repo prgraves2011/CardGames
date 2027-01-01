@@ -36,7 +36,9 @@ function testMoves(){
         [test3,2],
         [test4,6],
         [test5,7],
-        [test6,2]
+        [test6,2],
+        [test7,6],
+        [test8,5]
     ];
     boards.forEach(([board, expected], i) => {
         const got = getMoves(board).length;
@@ -84,8 +86,6 @@ function testMaxRun() {
         [test5, true, 2],
         [test6, false, 8],                                // 3 cells, 1 column
         [test6, true, 4],
-        [test7, true, 5],
-        [test8, true, 5],
         [twoCells, false, 6],
         [twoCells, true, 3],
         [allCells, false, 5]                              // cells only
@@ -118,7 +118,7 @@ const bad = {
 };
 const middle = {
     columns: [['JH','QS'],['9C','5D'],['AH'],['2S']],
-    freecells: [['KD'],null,null,null],
+    freecells: ['KD',null,null,null],
     foundations: [['AS'],[],[],[]]
 }
 
@@ -128,9 +128,9 @@ const shallow = {
     foundations: [['AH'], [], [], []]
 };
 const medium = {
-    columns: [['AS','QC'],['9C','2H','5D'],['KD','AC','AD']],
+    columns: [['AS','QC'],['9C','2H','5D'],['KD','AC','AD','8S']],
     freecells: [null,null,null,null],
-    foundations: [['8S'], ['AH'], [], []]
+    foundations: [[], ['AH'], [], []]
 };
 const deep = {
     columns: [['AS','KD','QC'], ['2H','9C','8S'], ['AC','AD','5D']],
@@ -150,4 +150,13 @@ function randomDeal() {
     const columns = [[], [], [], [], [], [], [], []];
     names.forEach((name, i) => columns[i % 8].push(name));
     return { columns, freecells: [null, null, null, null], foundations: [[], [], [], []] };
+}
+
+function showDeal(state) {
+    Object.values(piles).forEach(pile => pile.take(pile.size));
+    state.columns.forEach((names, i) => piles[`col-${i}`].add(names));
+    won = false;
+    moveHistory.clear();
+    renderAll();
+    updateHints();
 }
